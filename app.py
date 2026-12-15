@@ -10,6 +10,24 @@ st.set_page_config(
     page_icon="⚽",
     layout="wide"
 )
+# 비밀번호 로그인
+if "authenticated" not in st.session_state:
+    st.session_state.authenticated = False
+
+if not st.session_state.authenticated:
+    st.title("⚽ ScoutAI")
+    st.subheader("로그인이 필요합니다.")
+
+    password = st.text_input("비밀번호를 입력하세요", type="password")
+
+    if st.button("로그인"):
+        if password == st.secrets["APP_PASSWORD"]:
+            st.session_state.authenticated = True
+            st.rerun()
+        else:
+            st.error("비밀번호가 올바르지 않습니다.")
+
+    st.stop()
 # 사이드바 메뉴
 st.sidebar.title("⚽ ScoutAI")
 st.sidebar.caption("Football Intelligence Platform")
